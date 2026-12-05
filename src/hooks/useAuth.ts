@@ -1,4 +1,13 @@
-// 📌 PASO 11 — Custom hook useAuth
-// TODO: leer AuthContext con useContext y lanzar un error si se usa fuera del Provider.
+import { useContext } from 'react'
+import { AuthContext } from '../context/AuthContext'
 
-export {}
+// Custom hook: oculta useContext y garantiza que el contexto exista.
+export const useAuth = () => {
+  const context = useContext(AuthContext)
+
+  if (!context) {
+    throw new Error('useAuth debe usarse dentro de <AuthProvider>')
+  }
+
+  return context
+}
